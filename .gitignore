@@ -1,0 +1,19 @@
+# Python environment and cache
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Environment secrets
+.env
+
+# Generated data and local databases
+data/chroma_db/
+data/processed/
+data/documents/
+
+# Model files
+models/
+
+# IDE
+.vscode/
