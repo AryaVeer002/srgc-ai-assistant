@@ -25,26 +25,32 @@ class VectorStore:
             metadata={"hnsw:space": "cosine"},
         )
 
+
     @staticmethod
     def _prepare_metadata(record: dict) -> dict:
-        """Convert nested document metadata into ChromaDB-compatible values."""
+        """Convert document and verification metadata for ChromaDB."""
 
         metadata = record.get("metadata", {})
         review = record.get("content_review", {})
+        verification = record.get("verification", {})
+
+        verification_status = verification.get("status", "unverified")
+
+        validity_status = (
+            "current"
+            if verification_status == "verified_current"
+            else metadata.get("validity_status", "unverified")
+        )
 
         return {
             "source_file": record["source_file"],
             "page_number": record["page_number"],
             "start_index": record.get("start_index", 0),
-            "validity_status": metadata.get(
-                "validity_status", "unverified"
-            ),
+            "validity_status": validity_status,
             "source_type": metadata.get("source_type", "unknown"),
             "entity_name": metadata.get("entity_name") or "unknown",
             "review_required": review.get("review_required", False),
-            "topic_tags": json.dumps(
-                review.get("topic_tags", [])
-            ),
+            "topic_tags": json.dumps(review.get("topic_tags", [])),
             "review_categories": json.dumps(
                 review.get("review_categories", [])
             ),
@@ -52,7 +58,17 @@ class VectorStore:
             "content_review_json": json.dumps(
                 review, ensure_ascii=False
             ),
+            "verification_status": verification_status,
+            "official_source_url": verification.get(
+                "official_source_url", ""
+            ),
+            "verified_at": verification.get("verified_at", ""),
+            "verified_by": verification.get("verified_by", ""),
+            "verification_notes": verification.get(
+                "verification_notes", ""
+            ),
         }
+
 
     def index_records(self, records: list[dict]) -> int:
         """Insert or update embedded document chunks."""
@@ -90,7 +106,6 @@ class VectorStore:
 
         return len(ids)
 
-    
     def search(
         self,
         query_embedding: list[float],
@@ -116,11 +131,13 @@ class VectorStore:
 
         if exclude_flagged:
             query_args["where"] = {
-                        "$and": [
-                {"review_required": False},
-                {"validity_status": "current"},
-            ]
-        }
+                "$and": [
+                    {"review_required": False},
+                    {"validity_status": "current"},
+                    {"verification_status": "verified_current"},
+                ]
+            }
+
         results = self.collection.query(**query_args)
 
         matches = []
