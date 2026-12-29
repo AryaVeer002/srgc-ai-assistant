@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRGC Sahayak — Shri Ram Group of Colleges, Muzaffarnagar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="953c17c4d9239f71===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-glow': '#FF544A',
+        'primary-deep': '#93000B',
+        'surface': '#0F0F0F',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#1C1B1B',
+        'surface-container-high': '#262525',
+        'on-surface-variant': '#E5E2E1',
+        'outline': '#5F5E5E',
+        'outline-variant': '#313030',
+        'scrim': '#000000',
+        'white': '#FFFFFF',
+        'black': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'wave-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'wave-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'wave-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes ringPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes ringPulseOuter {
+      0%, 100% {
+        transform: scale(0.98);
+        opacity: 0.22;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes waveBar {
+      0%, 100% {
+        transform: scaleY(0.35);
+      }
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      96% {
+        transform: scaleY(0.12);
+      }
+    }
+
+    .ai-ring-1 {
+      animation: ringPulse 2.8s ease-in-out infinite;
+    }
+    .ai-ring-2 {
+      animation: ringPulseOuter 3.4s ease-in-out 0.4s infinite;
+    }
+    .ai-ring-3 {
+      animation: ringPulseOuter 4s ease-in-out 0.8s infinite;
+    }
+    .wave-bar-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 1.1s ease-in-out 0s infinite;
+    }
+    .wave-bar-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 0.9s ease-in-out 0.15s infinite;
+    }
+    .wave-bar-3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 1.05s ease-in-out 0.3s infinite;
+    }
+    .wave-bar-4 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 0.85s ease-in-out 0.45s infinite;
+    }
+    .wave-bar-5 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: waveBar 1.15s ease-in-out 0.2s infinite;
+    }
+    .robot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 5s ease-in-out infinite;
+    }
+
+    .is-listening .ai-ring-1 {
+      animation-duration: 1.2s;
+    }
+    .is-listening .ai-ring-2 {
+      animation-duration: 1.5s;
+    }
+    .is-listening .wave-bar-1,
+    .is-listening .wave-bar-2,
+    .is-listening .wave-bar-3,
+    .is-listening .wave-bar-4,
+    .is-listening .wave-bar-5 {
+      animation-duration: 0.45s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ai-ring-1, .ai-ring-2, .ai-ring-3,
+      .wave-bar-1, .wave-bar-2, .wave-bar-3, .wave-bar-4, .wave-bar-5,
+      .robot-eye {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between">
+
+    <!-- Background Layer 1: Full-screen black & white campus photo slideshow placeholder with 80% black overlay -->
+    <div class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img id="campus-slide-1" src="https://lh3.googleusercontent.com/aida/ALJJyrBOtss_Gq04sS1ul9SQ2SPMLDEhw3vEjeDPa1ct9ZhNkiLGK4XlSh3_dP0E9C2n3uLKPdcDkhoBDl4F8ohY-zXl8z1T_RpuaEzgghJE-BB6-Lf6_OnavNck9GCKI8INibprrtnJ_CCyjtMOU0AUe1V6j-EMi2pTHJQ0SzFAOADn-ApIGTzIOJbcE6_5qww3LX13iCdAWgaXua4-oiQP7ohxDYKk58aJ_6rgBDKRd3zUzhEPYWYgfA" alt="Shri Ram Group of Colleges Campus" class="absolute inset-0 w-full h-full object-cover grayscale transition-opacity duration-surface-enter opacity-100" data-stitch-original-src="57fde6b0c1802745===../../images/campus_photo_1.jpg">
+      <img id="campus-slide-2" src="https://lh3.googleusercontent.com/aida/ALJJyrDOVMGqjBENkrHoJS7eoar2WD6MNGBshT5ybmREm5KY9PahuISbIpFjCbKJ4qL-qL8P8NtPTMC6jFELopEmnFKWh9NiQtLhq2tgO8JZ2TqHo-PgN5MprPFH63o9MdEsQDJDCBr4xttMHpQ9ikAoOECybsdK9C3MCKZ45r-RlCNG_Q4Zh4ypxA5qCDishj9iXsqP6QfqDiEoBjtBAsd1v5ZjyxOTkCcCtlzbpgj_jPXoMneBVXIZIg" alt="Shri Ram Group of Colleges Academic Block" class="absolute inset-0 w-full h-full object-cover grayscale transition-opacity duration-surface-enter opacity-0" data-stitch-original-src="56b141407da89832===../../images/campus_photo_2.jpg">
+      <div class="absolute inset-0 bg-black/80"></div>
+    </div>
+
+    <!-- Background Layer 2: Subtle stylized 3D isometric campus illustration along the bottom edge (dark with red window lights) -->
+    <div class="fixed bottom-0 inset-x-0 z-[1] pointer-events-none flex justify-center overflow-hidden opacity-80" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[1440px] h-28 md:h-36">
+        <!-- Left Isometric Wing -->
+        <polygon points="40,160 40,95 140,60 240,95 240,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <polygon points="40,95 140,60 140,160 40,160" fill="#1C1B1B"></polygon>
+        <polygon points="140,60 240,95 240,160 140,160" fill="#0F0F0F"></polygon>
+        <!-- Left Wing Red Windows -->
+        <rect x="65" y="102" width="10" height="12" rx="1" fill="#DC2626" opacity="0.75"></rect>
+        <rect x="85" y="95" width="10" height="12" rx="1" fill="#FF544A" opacity="0.9"></rect>
+        <rect x="105" y="88" width="10" height="12" rx="1" fill="#DC2626" opacity="0.6"></rect>
+        <rect x="65" y="124" width="10" height="12" rx="1" fill="#FF544A" opacity="0.65"></rect>
+        <rect x="105" y="114" width="10" height="12" rx="1" fill="#DC2626" opacity="0.8"></rect>
+        <rect x="165" y="98" width="10" height="12" rx="1" fill="#DC2626" opacity="0.7"></rect>
+        <rect x="188" y="106" width="10" height="12" rx="1" fill="#FF544A" opacity="0.85"></rect>
+        <rect x="210" y="114" width="10" height="12" rx="1" fill="#DC2626" opacity="0.5"></rect>
+
+        <!-- Left-Center Library Block -->
+        <polygon points="270,160 270,110 350,82 430,110 430,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <polygon points="270,110 350,82 350,160 270,160" fill="#181818"></polygon>
+        <polygon points="350,82 430,110 430,160 350,160" fill="#0F0F0F"></polygon>
+        <rect x="295" y="118" width="12" height="10" rx="1" fill="#FF544A" opacity="0.75"></rect>
+        <rect x="318" y="110" width="12" height="10" rx="1" fill="#DC2626" opacity="0.6"></rect>
+        <rect x="372" y="114" width="12" height="10" rx="1" fill="#DC2626" opacity="0.85"></rect>
+        <rect x="395" y="122" width="12" height="10" rx="1" fill="#FF544A" opacity="0.55"></rect>
+
+        <!-- Right-Center Engineering Tower -->
+        <polygon points="990,160 990,92 1080,58 1170,92 1170,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <polygon points="990,92 1080,58 1080,160 990,160" fill="#1C1B1B"></polygon>
+        <polygon points="1080,58 1170,92 1170,160 1080,160" fill="#0F0F0F"></polygon>
+        <rect x="1015" y="100" width="10" height="12" rx="1" fill="#FF544A" opacity="0.8"></rect>
+        <rect x="1038" y="92" width="10" height="12" rx="1" fill="#DC2626" opacity="0.65"></rect>
+        <rect x="1015" y="122" width="10" height="12" rx="1" fill="#DC2626" opacity="0.9"></rect>
+        <rect x="1105" y="94" width="10" height="12" rx="1" fill="#DC2626" opacity="0.75"></rect>
+        <rect x="1128" y="104" width="10" height="12" rx="1" fill="#FF544A" opacity="0.9"></rect>
+        <rect x="1105" y="120" width="10" height="12" rx="1" fill="#FF544A" opacity="0.6"></rect>
+
+        <!-- Far Right Academic Hall -->
+        <polygon points="1210,160 1210,104 1300,72 1390,104 1390,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <polygon points="1210,104 1300,72 1300,160 1210,160" fill="#181818"></polygon>
+        <polygon points="1300,72 1390,104 1390,160 1300,160" fill="#0F0F0F"></polygon>
+        <rect x="1238" y="112" width="11" height="11" rx="1" fill="#DC2626" opacity="0.7"></rect>
+        <rect x="1262" y="104" width="11" height="11" rx="1" fill="#FF544A" opacity="0.85"></rect>
+        <rect x="1325" y="108" width="11" height="11" rx="1" fill="#FF544A" opacity="0.75"></rect>
+        <rect x="1348" y="116" width="11" height="11" rx="1" fill="#DC2626" opacity="0.6"></rect>
+
+        <!-- Subtle Center-Edge Campus Skyline Silhouette (low height so center buttons stay completely clear) -->
+        <polygon points="480,160 480,136 560,118 640,136 640,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <rect x="515" y="142" width="8" height="8" rx="1" fill="#DC2626" opacity="0.5"></rect>
+        <rect x="595" y="142" width="8" height="8" rx="1" fill="#FF544A" opacity="0.55"></rect>
+
+        <polygon points="800,160 800,136 880,118 960,136 960,160" fill="#141414" stroke="#262525" stroke-width="1"></polygon>
+        <rect x="835" y="142" width="8" height="8" rx="1" fill="#FF544A" opacity="0.5"></rect>
+        <rect x="915" y="142" width="8" height="8" rx="1" fill="#DC2626" opacity="0.6"></rect>
+
+        <!-- Subtle ground grid line -->
+        <line x1="0" y1="159" x2="1440" y2="159" stroke="#DC2626" stroke-width="1" opacity="0.25"></line>
+      </svg>
+    </div>
+
+    <!-- Top Header Bar: Top Left (College Logo & Name), Top Right (Hindi/English Toggle & Mute Button) -->
+    <header class="relative z-10 w-full px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- Top Left: College Logo and Name -->
+      <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-surface-container/75 backdrop-blur-md border border-outline-variant">
+        <!-- College Crest Emblem SVG -->
+        <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" aria-hidden="true">
+            <path d="M24 5L39 11V23C39 32.5 32.6 40.4 24 43C15.4 40.4 9 32.5 9 23V11L24 5Z" fill="#0F0F0F" stroke="#FFFFFF" stroke-width="2"></path>
+            <path d="M17 19H31M24 14V34M18 28L24 34L30 28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="24" cy="14" r="2.2" fill="#FF544A"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">Shri Ram Group of Colleges</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-primary text-on-surface font-body text-label-sm">SRGC Sahayak</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Muzaffarnagar • Campus Voice Kiosk</span>
+        </div>
+      </div>
+
+      <!-- Top Right: Hindi/English Toggle and Mute Button -->
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: toggle-label -->
+        <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant gap-gutter-xs" role="group" aria-label="Language selection">
+          <button id="lang-hi" type="button" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-md">हिंदी</span>
+          </button>
+          <button id="lang-en" type="button" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-md">English</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: button-icon (Mute Button) -->
+        <button id="mute-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mute voice assistant" aria-pressed="false" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant text-on-surface hover:border-primary hover:text-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span id="mute-icon" class="material-symbols-outlined">volume_up</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Center Stage: Robot Avatar + Concentric Red AI Wave Rings + Greeting -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-page-margin py-gutter-md gap-gutter-xl">
+
+      <!-- Center: Robot Face + Concentric Glowing Red AI Wave Rings -->
+      <div id="ai-core" class="relative flex items-center justify-center w-80 h-80">
+        <!-- Concentric Glowing Red AI Wave Rings -->
+        <div class="ai-ring-3 absolute w-80 h-80 rounded-full border border-primary/30" aria-hidden="true"></div>
+        <div class="ai-ring-2 absolute w-64 h-64 rounded-full border border-primary/50 shadow-[0_0_40px_rgba(220,38,38,0.28)]" aria-hidden="true"></div>
+        <div class="ai-ring-1 absolute w-52 h-52 rounded-full border-2 border-primary-glow/75 shadow-[0_0_56px_rgba(255,84,74,0.45)]" aria-hidden="true"></div>
+        <div class="absolute w-44 h-44 rounded-full bg-primary/15 blur-xl" aria-hidden="true"></div>
+
+        <!-- Large Friendly White Robot Face with Glowing Red Eyes and Soundwave Mouth -->
+        <div class="relative z-10 w-44 h-44 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_16px_32px_rgba(0,0,0,0.65)]" role="img" aria-label="SRGC Sahayak friendly AI robot face">
+            <defs>
+              <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF544A"></stop>
+                <stop offset="65%" stop-color="#DC2626"></stop>
+                <stop offset="100%" stop-color="#93000B" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="headShell" x1="100" y1="26" x2="100" y2="178" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"></stop>
+                <stop offset="100%" stop-color="#E5E2E1"></stop>
+              </linearGradient>
+            </defs>
+
+            <!-- Antenna / Top Sensor -->
+            <line x1="100" y1="16" x2="100" y2="30" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></line>
+            <circle cx="100" cy="13" r="6" fill="#FF544A"></circle>
+            <circle cx="100" cy="13" r="10" fill="url(#redGlow)" opacity="0.65"></circle>
+
+            <!-- Side Ear Pods -->
+            <rect x="14" y="84" width="14" height="36" rx="7" fill="#FFFFFF"></rect>
+            <rect x="18" y="94" width="4" height="16" rx="2" fill="#DC2626"></rect>
+            <rect x="172" y="84" width="14" height="36" rx="7" fill="#FFFFFF"></rect>
+            <rect x="178" y="94" width="4" height="16" rx="2" fill="#DC2626"></rect>
+
+            <!-- Friendly Rounded White Robot Head -->
+            <rect x="26" y="30" width="148" height="142" rx="52" fill="url(#headShell)"></rect>
+
+            <!-- Dark Glass Visor Faceplate -->
+            <rect x="42" y="54" width="116" height="94" rx="34" fill="#0F0F0F" stroke="#313030" stroke-width="2"></rect>
+
+            <!-- Glowing Red Eyes -->
+            <circle cx="75" cy="90" r="18" fill="url(#redGlow)" opacity="0.45"></circle>
+            <circle cx="125" cy="90" r="18" fill="url(#redGlow)" opacity="0.45"></circle>
+            <g class="robot-eye">
+              <ellipse cx="75" cy="90" rx="10" ry="11" fill="#FF544A"></ellipse>
+              <circle cx="72" cy="86" r="3" fill="#FFFFFF" opacity="0.9"></circle>
+            </g>
+            <g class="robot-eye">
+              <ellipse cx="125" cy="90" rx="10" ry="11" fill="#FF544A"></ellipse>
+              <circle cx="122" cy="86" r="3" fill="#FFFFFF" opacity="0.9"></circle>
+            </g>
+
+            <!-- Soundwave Mouth (5 glowing red bars) -->
+            <rect class="wave-bar-1" x="74" y="118" width="6" height="14" rx="3" fill="#FF544A"></rect>
+            <rect class="wave-bar-2" x="85" y="113" width="6" height="24" rx="3" fill="#FF544A"></rect>
+            <rect class="wave-bar-3" x="97" y="110" width="6" height="30" rx="3" fill="#FFFFFF"></rect>
+            <rect class="wave-bar-4" x="109" y="113" width="6" height="24" rx="3" fill="#FF544A"></rect>
+            <rect class="wave-bar-5" x="120" y="118" width="6" height="14" rx="3" fill="#FF544A"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Below the Face: Greeting Text + Optional Live Status Response -->
+      <div class="flex flex-col items-center gap-gutter-sm max-w-3xl text-center">
+        <!-- COMPONENT: typography-display -->
+        <h1 id="greeting-text" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Namaste! Mujhse college ke baare mein puchiye</h1>
+        <p id="assistant-status" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Tap the microphone, type below, or pick a topic to get instant campus answers.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Center Controls: Large Red Circular Microphone Button, Text Input, Four Red-Outlined Chips -->
+    <footer class="relative z-10 w-full px-page-margin pb-gutter-xl pt-gutter-sm flex flex-col items-center gap-gutter-lg">
+
+      <!-- Large Red Circular Microphone Button -->
+      <div class="relative flex items-center justify-center">
+        <button id="mic-btn" data-component-id="button-icon-mic" data-component-type="button" data-component-variant="icon" type="button" aria-label="Start voice question" aria-pressed="false" class="relative z-10 inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary text-on-primary border-2 border-white/25 shadow-[0_0_32px_rgba(220,38,38,0.6)] hover:bg-primary-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span id="mic-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">mic</span>
+        </button>
+      </div>
+
+      <!-- Text Input "Type your question" -->
+      <form id="question-form" class="w-full max-w-xl">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col w-full">
+          <span data-design-text-token="label-md" class="sr-only font-body text-label-md text-on-surface-variant">Type your question</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-lg text-on-surface-variant pointer-events-none">chat_bubble_outline</span>
+            <input id="question-input" type="text" placeholder="Type your question" class="w-full pl-14 pr-16 py-gutter-md rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant text-on-surface placeholder-on-surface-variant/75 font-body text-body-lg focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+            <button type="submit" aria-label="Send question" class="absolute right-gutter-sm inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary hover:bg-primary-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined">arrow_upward</span>
+            </button>
+          </div>
+        </label>
+      </form>
+
+      <!-- Four Chips with Red Outline: Courses, Admissions, Placements, Contact -->
+      <nav aria-label="Quick campus topics" class="flex flex-wrap items-center justify-center gap-gutter-md">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-topic="Courses" type="button" class="topic-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 backdrop-blur-md border border-primary text-on-surface font-body text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Courses</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-topic="Admissions" type="button" class="topic-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 backdrop-blur-md border border-primary text-on-surface font-body text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Admissions</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-topic="Placements" type="button" class="topic-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 backdrop-blur-md border border-primary text-on-surface font-body text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Placements</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-topic="Contact" type="button" class="topic-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 backdrop-blur-md border border-primary text-on-surface font-body text-label-lg hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Contact</span>
+        </button>
+      </nav>
+
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const slide1 = document.getElementById('campus-slide-1');
+      const slide2 = document.getElementById('campus-slide-2');
+      let showFirst = true;
+      setInterval(function () {
+        showFirst = !showFirst;
+        if (slide1 && slide2) {
+          slide1.style.opacity = showFirst ? '1' : '0';
+          slide2.style.opacity = showFirst ? '0' : '1';
+        }
+      }, 6500);
+
+      const langHi = document.getElementById('lang-hi');
+      const langEn = document.getElementById('lang-en');
+      const greetingText = document.getElementById('greeting-text');
+      const assistantStatus = document.getElementById('assistant-status');
+      const questionInput = document.getElementById('question-input');
+
+      function setLanguage(lang) {
+        const isHi = lang === 'hi';
+        langHi.setAttribute('aria-pressed', isHi ? 'true' : 'false');
+        langEn.setAttribute('aria-pressed', isHi ? 'false' : 'true');
+        if (isHi) {
+          langHi.classList.add('bg-primary', 'text-on-primary');
+          langHi.classList.remove('text-on-surface-variant');
+          langEn.classList.remove('bg-primary', 'text-on-primary');
+          langEn.classList.add('text-on-surface-variant');
+          greetingText.textContent = 'Namaste! Mujhse college ke baare mein puchiye';
+          assistantStatus.textContent = 'Tap the microphone, type below, or pick a topic to get instant campus answers.';
+          questionInput.placeholder = 'Type your question';
+        } else {
+          langEn.classList.add('bg-primary', 'text-on-primary');
+          langEn.classList.remove('text-on-surface-variant');
+          langHi.classList.remove('bg-primary', 'text-on-primary');
+          langHi.classList.add('text-on-surface-variant');
+          greetingText.textContent = 'Hello! Ask me anything about Shri Ram Group of Colleges';
+          assistantStatus.textContent = 'Tap the microphone, type below, or pick a topic to get instant campus answers.';
+          questionInput.placeholder = 'Type your question';
+        }
+      }
+
+      if (langHi && langEn) {
+        langHi.addEventListener('click', function () { setLanguage('hi'); });
+        langEn.addEventListener('click', function () { setLanguage('en'); });
+      }
+
+      const muteBtn = document.getElementById('mute-btn');
+      const muteIcon = document.getElementById('mute-icon');
+      let isMuted = false;
+      if (muteBtn && muteIcon) {
+        muteBtn.addEventListener('click', function () {
+          isMuted = !isMuted;
+          muteBtn.setAttribute('aria-pressed', String(isMuted));
+          muteBtn.setAttribute('aria-label', isMuted ? 'Unmute voice assistant' : 'Mute voice assistant');
+          muteIcon.textContent = isMuted ? 'volume_off' : 'volume_up';
+          if (isMuted) {
+            muteBtn.classList.add('border-primary', 'text-primary-glow');
+          } else {
+            muteBtn.classList.remove('border-primary', 'text-primary-glow');
+          }
+        });
+      }
+
+      const micBtn = document.getElementById('mic-btn');
+      const aiCore = document.getElementById('ai-core');
+      let isListening = false;
+      if (micBtn && aiCore) {
+        micBtn.addEventListener('click', function () {
+          isListening = !isListening;
+          micBtn.setAttribute('aria-pressed', String(isListening));
+          if (isListening) {
+            aiCore.classList.add('is-listening');
+            micBtn.classList.add('ring-4', 'ring-primary-glow/60');
+            assistantStatus.textContent = 'Listening... Speak your question about SRGC Muzaffarnagar.';
+          } else {
+            aiCore.classList.remove('is-listening');
+            micBtn.classList.remove('ring-4', 'ring-primary-glow/60');
+            assistantStatus.textContent = 'Tap the microphone, type below, or pick a topic to get instant campus answers.';
+          }
+        });
+      }
+
+      const topicAnswers = {
+        Courses: 'SRGC offers B.Tech, M.Tech, MBA, MCA, BBA, BCA, B.Pharm, D.Pharm, Polytechnic, and Law programs.',
+        Admissions: 'Admissions are open for 2026–27! Visit the Admission Cell in Academic Block A or apply online.',
+        Placements: 'Our Training & Placement Cell connects students with 180+ recruiters across IT, Core, and Management.',
+        Contact: 'Shri Ram Group of Colleges, Parikrama Marg, Muzaffarnagar (UP) • Helpline: +91-131-2620400'
+      };
+
+      document.querySelectorAll('.topic-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const topic = chip.getAttribute('data-topic');
+          if (topic && topicAnswers[topic]) {
+            assistantStatus.textContent = topicAnswers[topic];
+          }
+        });
+      });
+
+      const questionForm = document.getElementById('question-form');
+      if (questionForm) {
+        questionForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = questionInput.value.trim();
+          if (val) {
+            assistantStatus.textContent = 'Searching SRGC campus guide for: "' + val + '"';
+            questionInput.value = '';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

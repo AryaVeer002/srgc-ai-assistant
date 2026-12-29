@@ -1,0 +1,6 @@
+{
+  "name": "SRGC Sahayak — Campus Voice Kiosk",
+  "description": "Interactive Hindi and English campus voice kiosk for Shri Ram Group of Colleges, Muzaffarnagar. Ask about courses, admissions, placements, and contact details by voice or text.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
